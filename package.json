@@ -1,0 +1,22 @@
+{
+  "name": "voiceos-youtube",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "setup": "npm run build && node scripts/setup.mjs",
+    "bootstrap:voiceos": "node scripts/bootstrap-voiceos.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "esbuild": "^0.27.3"
+  }
+}

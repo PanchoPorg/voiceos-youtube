@@ -24,6 +24,25 @@ You need Chrome 120 or later, Node.js 22 or later, Xcode Command Line Tools, and
 3. Open the new app in **My Apps**, click **Edit**, and switch from **URL** to **Command**. Paste the launch command printed in the terminal, name the app, and save it.
 4. Press `Ctrl+C` in the terminal to stop the temporary setup server.
 
+## Hands-free Agent Mode on macOS
+
+After a one-time setup, say **“Start VoiceOS”**, wait for the recording cue, say **“Pause YouTube”**, then say **“Send VoiceOS”**. macOS listens for the two control phrases and VoiceOS records and processes the request. This setup uses an Apple silicon Mac with macOS 15 or later. The keyboard helper was tested with VoiceOS 0.1.45. VoiceOS lists custom MCP servers on Free, with 25 Agent Mode sessions per week. [Apple Vocal Shortcuts](https://support.apple.com/en-my/guide/mac-help/mchlf4548bb6/mac) · [VoiceOS plans](https://www.voiceos.com/pricing)
+
+1. In VoiceOS, open **Settings → General → Shortcuts**. Set **Agent Mode** to left **Control + Option** and enable **Double tap** under **Hands-Free Agent**. Keep VoiceOS running. To speak Russian to the agent, enable Russian in VoiceOS language settings.
+2. Run `npm run build`. In the macOS **Shortcuts** app, enable **Allow Running Scripts** in **Settings → Advanced**. Create two shortcuts, each with a **Run Shell Script** action. Use the absolute path to the helper in your build folder.
+
+   | Shortcut name | Shell script |
+   | --- | --- |
+   | Start VoiceOS | `"/absolute/path/to/VoiceOS/dist/native/voiceos-hands-free" start` |
+   | Send VoiceOS | `"/absolute/path/to/VoiceOS/dist/native/voiceos-hands-free" send` |
+
+3. To verify Accessibility access for Shortcuts, temporarily use `--check` in the first script and run it inside Shortcuts. If permission is missing, allow **Shortcuts** in **System Settings → Privacy & Security → Accessibility**, then rerun the check. Restore the `start` argument after the check passes.
+4. Open **System Settings → Accessibility → Vocal Shortcuts**. Add an action for each shortcut and say each phrase as prompted to train it. Use phrases you can say consistently, such as **«Запусти VoiceOS»** and **«Отправь VoiceOS»**. Turn on **Vocal Shortcuts** after training both phrases.
+
+To check the setup, play a YouTube video and try pause and resume as separate requests. If VoiceOS shows a confirmation card, start a new voice turn, say **“Confirm”**, and send the turn. For a dictated note, mark the end of the note before saying the send phrase, for example **“Save a note saying ‘Compare this approach with ours’, end of note.”** Verify the first result in a test note.
+
+To remove these commands, delete their two entries in **Vocal Shortcuts**. To pause all your vocal shortcuts, turn off **Vocal Shortcuts**.
+
 ## Voice commands
 
 Open a YouTube video page (`/watch`). If it's your only YouTube tab, it can stay in the background. Otherwise, bring the video you want to control to the front.

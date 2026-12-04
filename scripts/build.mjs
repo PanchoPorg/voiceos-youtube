@@ -18,6 +18,7 @@ const nodeOptions = {
   bundle: true, platform: 'node', target: 'node22', format: 'esm',
   banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' },
 };
+const compileSwift = (source, output) => promisify(execFile)('/usr/bin/swiftc', ['-O', source, '-o', output]);
 await Promise.all([
   build({ ...nodeOptions, entryPoints: ['src/server.mjs'], outfile: 'dist/integration/server.mjs' }),
   build({ ...nodeOptions, entryPoints: ['src/native-host.mjs'], outfile: 'dist/native/native-host.mjs' }),
@@ -26,6 +27,7 @@ await Promise.all([
   copyFile('src/apple-notes.js', 'dist/integration/apple-notes.js'),
   writeFile('dist/extension/manifest.json', `${JSON.stringify({ ...extension, key: publicKey.trim() }, null, 2)}\n`),
   writeFile('dist/integration/voiceos.integration.json', `${JSON.stringify(manifestFor(process.execPath), null, 2)}\n`),
-  process.platform === 'darwin' && promisify(execFile)('/usr/bin/swiftc', ['-O', 'src/focus-observer.swift', '-o', 'dist/integration/focus-observer']),
+  process.platform === 'darwin' && compileSwift('src/focus-observer.swift', 'dist/integration/focus-observer'),
+  process.platform === 'darwin' && compileSwift('src/voiceos-hands-free.swift', 'dist/native/voiceos-hands-free'),
 ]);
 console.log('Built VoiceOS integration, Chrome extension, and native host.');

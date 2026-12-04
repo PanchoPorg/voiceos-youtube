@@ -1,48 +1,48 @@
 # VoiceOS for YouTube
 
-Голосовое управление открытым YouTube в Chrome на macOS. Нужен VoiceOS с Agent Mode и поддержкой локальных интеграций.
+Control YouTube in Chrome on macOS with your voice. Requires VoiceOS with Agent Mode and support for local integrations.
 
-## Установка на Mac
+## Install on macOS
 
-Нужны Chrome, Node.js 22+ и Command Line Tools для сборки небольшого помощника macOS.
+You need Chrome, Node.js 22 or later, and Command Line Tools to build a small macOS helper.
 
 ```sh
 npm ci
 npm run setup
 ```
 
-1. Откройте `chrome://extensions`, включите **Developer mode**, нажмите **Load unpacked** и выберите `dist/extension`. Нажмите значок **VoiceOS for YouTube** в Chrome и разрешите доступ к `www.youtube.com`. Текущая версия Chrome запускает локальные расширения, пока включён **Developer mode**. Для нескольких профилей Chrome загрузите расширение в каждый нужный профиль.
-2. Если в VoiceOS есть **Install from folder**, выберите `dist/integration`. В VoiceOS 0.1.45 откройте **Apps → Custom → Create**. Запустите `npm run bootstrap:voiceos` и вставьте URL из терминала в форму **Create**. Откройте появившееся приложение в **My Apps**, нажмите **Edit**, смените **URL** на **Command**, вставьте команду запуска из терминала, задайте имя и сохраните. После сохранения остановите временный сервер регистрации через `Ctrl+C`. Он доступен только на loopback и выдаёт описание инструментов для импорта.
-3. Создайте отдельную заметку в Apple Notes. По умолчанию интеграция ищет `iCloud / Notes / YouTube`. Укажите точные имена аккаунта, папки верхнего уровня и заметки в **Configure**, если у вас они отличаются. При первой записи macOS может попросить разрешить автоматизацию Notes. Адаптер пишет в одну существующую заметку без вложений, общего доступа и пароля.
-4. Для приложения, установленного из папки, отключите **Asks first** для **Change YouTube playback settings** и **Save YouTube capture to Apple Notes**, а **SponsorBlock** включите в **Configure**. Для приложения **Custom stdio** режим **Confirm custom actions** применяется ко всем его командам. Чтобы включить SponsorBlock в этом режиме, добавьте `/usr/bin/env YOUTUBE_SPONSORBLOCK=true` в начало команды запуска. Если требуется другое место сохранения, там же можно задать `YOUTUBE_NOTES_ACCOUNT`, `YOUTUBE_NOTES_FOLDER` и `YOUTUBE_NOTES_TITLE`.
+1. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select `dist/extension`. Click the **VoiceOS for YouTube** icon in Chrome and grant access to `www.youtube.com`. Keep **Developer mode** enabled to run the unpacked extension. If you use multiple Chrome profiles, load the extension in each profile where you want to use it.
+2. If VoiceOS offers **Install from folder**, select `dist/integration`. In VoiceOS 0.1.45, open **Apps → Custom → Create**. Run `npm run bootstrap:voiceos` and paste the URL printed in your terminal into the **Create** form. Open the new app in **My Apps**, click **Edit**, switch from **URL** to **Command**, and paste the launch command printed in your terminal. Give the app a name and save it. After saving, press `Ctrl+C` to stop the temporary registration server. The server listens only on the loopback interface and provides the tool descriptions for import.
+3. Create a dedicated note in Apple Notes. By default, the integration looks for `iCloud / Notes / YouTube`. If your setup differs, enter the exact account, top-level folder, and note names in **Configure**. On the first save, macOS may ask you to allow automation of Notes. The adapter writes to a single existing, unshared note without password protection or attachments.
+4. For an app installed from a folder, turn off **Asks first** for **Change YouTube playback settings** and **Save YouTube capture to Apple Notes**, then enable **SponsorBlock** in **Configure**. For a **Custom stdio** app, **Confirm custom actions** applies to all of its commands. To enable SponsorBlock in this mode, add `/usr/bin/env YOUTUBE_SPONSORBLOCK=true` to the beginning of the launch command. To change where captures are saved, you can also set `YOUTUBE_NOTES_ACCOUNT`, `YOUTUBE_NOTES_FOLDER`, and `YOUTUBE_NOTES_TITLE` there.
 
-После обновления исходников снова выполните `npm run setup`, нажмите **Reload** на карточке расширения в Chrome и перезапустите интеграцию переключателем в VoiceOS. Сохраните путь к папке сборки, пока она подключена. Chrome запускает локальный мост из `dist/native`.
+After updating the source, run `npm run setup` again, click **Reload** on the extension card in Chrome, and toggle the integration off and back on in VoiceOS. Keep the build folder at the same path while the integration is installed. Chrome launches the local bridge from `dist/native`.
 
-## Команды
+## Voice commands
 
-| Скажите в Agent Mode | Действие |
+| Say in Agent Mode | Action |
 | --- | --- |
-| «Поставь YouTube на паузу», «продолжи видео» | Пауза или продолжение |
-| «Назад на 20 секунд», «перейди на 3:15», «отмени перемотку» | Относительный или точный переход, возврат к позиции до последней перемотки VoiceOS |
-| «Поставь скорость 1,5», «громкость 40 процентов», «выключи звук» | Скорость, громкость и mute в YouTube |
-| «Включи субтитры», «выбери английские субтитры», «поставь качество 1080p» | Выбор доступной настройки плеера |
-| «Пропусти рекламную интеграцию», «пропусти вступление» | Переход к концу текущего размеченного сегмента SponsorBlock |
-| «Сохрани этот момент в заметки» | Название, таймкод и ссылка в Apple Notes |
-| «Сохрани последнюю цитату в заметки» | Точный текст доступной строки субтитров и ссылка на источник |
-| «Сохрани идею из последних 30 секунд» | Краткая выжимка по доступным субтитрам с таймкодом |
-| «Сохрани заметку: сравнить этот подход с нашим» | Ваш текст и ссылка на текущий момент |
+| “Pause YouTube”, “Resume YouTube” | Pause or resume playback |
+| “Go back 20 seconds in YouTube”, “Jump to 3:15”, “Undo the YouTube seek” | Seek by an offset, jump to a timestamp, or return to the position before the last VoiceOS seek |
+| “Set playback speed to 1.5x”, “Set volume to 40 percent”, “Mute YouTube” | Change YouTube playback speed, volume, or mute state |
+| “Turn on captions”, “Use English captions”, “Set video quality to 1080p” | Select an available player setting |
+| “Skip the sponsor segment”, “Skip the intro” | Jump to the end of the current segment marked by SponsorBlock |
+| “Save this moment to Notes” | Save the title, timestamp, and link to Apple Notes |
+| “Save the last quote to Notes” | Save the exact text of an available caption line and a link to the source |
+| “Save the idea from the last 30 seconds” | Save a brief summary based on the available captions, with a timestamp |
+| “Save a note saying ‘Compare this approach with ours’” | Save your text and a link to the current moment |
 
-Поддерживаются страницы `/watch` с обычным плеером. Интеграция выбирает видео перед глазами. Если вкладка YouTube всего одна, она может быть в фоне. При нескольких фоновых вкладках VoiceOS попросит выбрать нужную. Доступность языка, качества и текста зависит от видео и элементов управления YouTube. Во время рекламы самого YouTube команды для контента возвращают статус рекламной паузы.
+The integration supports `/watch` pages with the standard player. It targets the video you are looking at. If only one YouTube tab is open, it can be in the background. If several YouTube tabs are in the background, VoiceOS asks you to choose one. Available caption languages, video quality options, and transcript text depend on the video and the YouTube player controls. During YouTube ads, commands for the video report that an ad break is in progress.
 
-Таймкод фиксируется при первом обращении к плееру, после распознавания команды VoiceOS. Текст читается по запросу из субтитров или видимой панели расшифровки. При необходимости интеграция кратко открывает панель и возвращает её исходное состояние. Для заметки с идеей VoiceOS получает ограниченный фрагмент субтитров в контексте вызова инструмента. Для дословной цитаты текст остаётся в локальном черновике до записи в Notes. Если текста нет, доступны таймкод и продиктованная заметка.
+The integration captures the timestamp when it first accesses the player, after VoiceOS recognizes the command. It reads text on demand from the captions or the visible transcript panel. If needed, it briefly opens the panel and restores its previous state. For an idea note, VoiceOS receives a short caption excerpt in the tool call context. A verbatim quote stays in a local draft until it is saved to Notes. If no caption or transcript text is available, you can still save the timestamp or dictate a note.
 
-SponsorBlock получает только первые четыре символа хеша ID при запросе пропуска. Данные предоставляет [SponsorBlock](https://sponsor.ajay.app/), лицензия [CC BY-NC-SA 4.0](https://github.com/ajayyy/SponsorBlock/wiki/Database-and-API-License).
+When you ask to skip a segment, SponsorBlock receives only the first four characters of the hashed video ID. [SponsorBlock](https://sponsor.ajay.app/) provides the data under [CC BY-NC-SA 4.0](https://github.com/ajayyy/SponsorBlock/wiki/Database-and-API-License).
 
-## Разработка
+## Development
 
-- `src/tools.mjs` определяет инструменты, входные схемы и manifest VoiceOS.
-- `src/controller.mjs` выбирает вкладку и координирует команды. `extension/player.mjs` переводит команды в действия на плеере и проверяет результат.
-- `extension/transcript.mjs`, `src/sponsorblock.mjs` и `src/notes.mjs` отвечают за источники текста, интервалы и хранение заметок. Новый сценарий компонуется здесь или как новый метод контроллера и регистрируется в `src/tools.mjs`.
+- `src/tools.mjs` defines the tools, input schemas, and VoiceOS manifest.
+- `src/controller.mjs` selects the tab and coordinates commands. `extension/player.mjs` translates commands into player actions and verifies the result.
+- `extension/transcript.mjs`, `src/sponsorblock.mjs`, and `src/notes.mjs` handle text sources, segment timings, and note storage. Implement new workflows in these modules or as new controller methods, then register them in `src/tools.mjs`.
 
 ```sh
 npm test
@@ -51,6 +51,6 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-Браузерный тест запускает отдельный тестовый профиль и штатный Native Messaging. Он воспроизводит фикстуру страницы YouTube и использует настоящий HTML media element, WebVTT и MCP по stdio. Проверка записи Apple Notes из автоматических тестов использует изолированные данные. Для ручной проверки выполните сохранение в отдельную тестовую заметку и проверьте текст, ссылку и отсутствие дублей.
+The browser test uses a separate test profile and Chrome's Native Messaging. It loads a YouTube page fixture with a real HTML media element, WebVTT, and MCP over stdio. The automated tests use isolated data to check Apple Notes writes. For a manual check, save to a dedicated test note and verify the text, link, and absence of duplicate entries.
 
-Чтобы удалить интеграцию, удалите её в VoiceOS и Chrome. Регистрация моста хранится в `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.voiceos.youtube_bridge.json`.
+To uninstall the integration, remove it from VoiceOS and Chrome. The bridge registration is stored at `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.voiceos.youtube_bridge.json`.
